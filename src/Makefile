@@ -105,15 +105,6 @@ ifdef HAS_SHM_VIDEO
 SOURCES	+= $(PLATFORM_SRC_DIR)/shmvideo.cxx
 endif
 
-ifndef HAS_PLUGINS
-
-ifeq ($(OSTYPE),linux)
-VPATH_CXX	+= $(PLUGIN_DIR)/vidinput_v4l
-SOURCES		+= $(PLUGIN_DIR)/vidinput_v4l/vidinput_v4l.cxx
-endif
-
-endif  # HAS_PLUGINS
-
 ifdef HAS_VFW_CAPTURE
 SOURCES		+= $(PLATFORM_SRC_DIR)/vfw.cxx
 endif

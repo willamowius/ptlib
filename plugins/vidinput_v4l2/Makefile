@@ -1,4 +1,4 @@
-HAS_LIBV4L = 
+HAS_LIBV4L = 1
 CXXFLAGS += -DV4L2_HEADER='"linux/videodev2.h"'
 
 PLUGIN_NAME	= v4l2
