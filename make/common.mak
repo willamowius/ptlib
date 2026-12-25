@@ -90,19 +90,25 @@ endif
 
 
 #
+# let the compiler write the header dependencies of each object file while compiling it (.d files next to the
+# object files, included at the end of this file), -MP avoids errors when a header is removed
+#
+DEPFLAGS = -MD -MP -MF $(@:.o=.d)
+
+#
 # define rule for .cxx, .cpp and .c files
 #
 $(OBJDIR)/%.o : %.cxx 
 	@if [ ! -d $(OBJDIR) ] ; then mkdir -p $(OBJDIR) ; fi
-	$(Q_CC)$(CXX) $(STDCCFLAGS) $(STDCXXFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q_CC)$(CXX) $(STDCCFLAGS) $(STDCXXFLAGS) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 $(OBJDIR)/%.o : %.cpp 
 	@if [ ! -d $(OBJDIR) ] ; then mkdir -p $(OBJDIR) ; fi
-	$(Q_CC)$(CXX) $(STDCCFLAGS) $(STDCXXFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q_CC)$(CXX) $(STDCCFLAGS) $(STDCXXFLAGS) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 $(OBJDIR)/%.o : %.c 
 	@if [ ! -d $(OBJDIR) ] ; then mkdir -p $(OBJDIR) ; fi
-	$(Q_CC)$(CC) $(STDCCFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q_CC)$(CC) $(STDCCFLAGS) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 #
 # create list of object files 
@@ -142,7 +148,7 @@ $(DEPDIR)/%.dep : %.c
 #
 # add in good files to delete
 #
-CLEAN_FILES += $(OBJS) $(DEPS) core
+CLEAN_FILES += $(OBJS) $(OBJS:.o=.d) $(DEPS) core
 
 ######################################################################
 #
@@ -517,6 +523,7 @@ ifndef NODEPS
 ifneq ($(wildcard $(DEPDIR)/*.dep),)
 include $(DEPDIR)/*.dep
 endif
+-include $(wildcard $(OBJS:.o=.d))
 endif
 
 
