@@ -204,9 +204,9 @@ MSDevWizard will not build in VisualStudio v7 and so is not included as a projec
 		cd ~/ptlib
         ./configure
 		make
-	This may take some time. Note, you will need bison and flex for this to
-	compile, most unix systems have these. WARNING: there is a bug in most 
-	of the bison.simple files. See below for details.
+	This may take some time. Note, bison and flex are not needed to
+	compile PTLib, only to regenerate getdate.tab.c (bison, see below) or to
+	build the ASN.1 compiler in tools/asnparser (both).
 
 	PTLib requires GNU Make. If GNU Make (gmake) is not your default make
 	program (eg FreeBSD users), you will need to install GNU Make first

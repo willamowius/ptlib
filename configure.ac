@@ -576,24 +576,10 @@ dnl   STDCCFLAGS="$STDCCFLAGS -Wno-long-double"
 dnl fi
 
 dnl ########################################################################
-dnl we need flex, so we better make sure it's there
-AC_PATH_PROG(FLEX, flex)
-if test -z "$FLEX" ; then
-        AC_MSG_ERROR(PTLib needs the GNU Project fast lexical analyzer generator flex, 1)
-fi
-
-dnl ########################################################################
 dnl most systems have "ar", but some use "gar"
 AC_CHECK_TOOL(AR, ar)
 if test -z "$AR" ; then
   AC_CHECK_TOOL(AR, gar)
-fi
-
-dnl ########################################################################
-dnl we need bison, so we better make sure it's there
-AC_PATH_PROG(BISON, bison)
-if test -z "$BISON" ; then
-        AC_MSG_ERROR(PTLib needs the GNU Project parser generator bison, 1)
 fi
 
 dnl ########################################################################

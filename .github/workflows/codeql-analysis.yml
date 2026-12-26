@@ -30,7 +30,7 @@ jobs:
          languages: cpp
 
     - run: |
-       sudo apt-get install g++ pkg-config automake make flex bison libssl-dev
+       sudo apt-get install g++ pkg-config automake make libssl-dev
        ./configure --enable-ipv6 --disable-odbc --disable-sdl --disable-lua --disable-expat
        make optnoshared
 
