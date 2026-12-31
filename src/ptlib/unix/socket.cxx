@@ -315,18 +315,20 @@ PChannel::Errors PSocket::Select(SelectList & read,
   for (i = 0; i < 3; i++) {
     for (j = 0; j < list[i]->GetSize(); j++) {
       PSocket & socket = (*list[i])[j];
-      if (!socket.IsOpen())
-        lastError = NotOpen;
-      else {
-        int h = socket.GetHandle();
-        fds[i] += h;
-        if (h > maxfds)
-          maxfds = h;
-      }
       socket.px_selectMutex[i].Wait();
       socket.px_threadMutex.Wait();
       socket.px_selectThread[i] = unblockThread;
       socket.px_threadMutex.Signal();
+      // get the handle after registering the thread: when another thread closes the socket now,
+      // we either see the invalid handle or PXClose() waits for us
+      int h = socket.GetHandle();
+      if (h < 0)
+        lastError = NotOpen;
+      else {
+        fds[i] += h;
+        if (h > maxfds)
+          maxfds = h;
+      }
     }
   }
 
@@ -381,18 +383,20 @@ PChannel::Errors PSocket::Select(SelectList & read,
   for (i = 0; i < 3; i++) {
     for (j = 0; j < list[i]->GetSize(); j++) {
       PSocket & socket = (*list[i])[j];
-      if (!socket.IsOpen())
-        lastError = NotOpen;
-      else {
-        int h = socket.GetHandle();
-        fds[i] += h;
-        if (h > maxfds)
-          maxfds = h;
-      }
       socket.px_selectMutex[i].Wait();
       socket.px_threadMutex.Wait();
       socket.px_selectThread[i] = unblockThread;
       socket.px_threadMutex.Signal();
+      // get the handle after registering the thread: when another thread closes the socket now,
+      // we either see the invalid handle or PXClose() waits for us
+      int h = socket.GetHandle();
+      if (h < 0)
+        lastError = NotOpen;
+      else {
+        fds[i] += h;
+        if (h > maxfds)
+          maxfds = h;
+      }
     }
   }
 
